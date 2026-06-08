@@ -1,0 +1,43 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Garsen School Management System | Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth">
+  <div class="form-wrap">
+    <div class="form-side">
+      <h1>Garsen School Management System</h1>
+      <p>Manage students, teachers, classes, attendance, results, payments, notices, and timetable in one dashboard.</p>
+      <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=80" alt="Students in classroom">
+      <p>Role-based school portal.</p>
+    </div>
+    <div class="form-main">
+      <h2>Login</h2>
+      <p class="muted">Select your role and continue.</p>
+      <form id="loginForm" data-auth-managed="firebase">
+        <div class="field"><label>Email</label><input name="email" type="email" placeholder="admin@school.edu" required></div>
+        <div class="field"><label>Password</label><input name="password" type="password" placeholder="********" required></div>
+        <div class="field">
+          <label>Login As</label>
+          <select name="role" required>
+            <option value="admin">Administrator</option>
+            <option value="teacher">Teacher</option>
+            <option value="accountant">Account Staff</option>
+            <option value="parent">Parent</option>
+          </select>
+        </div>
+        <button class="btn primary" type="submit">Sign In</button>
+        <button class="btn outline" id="googleLoginBtn" type="button" style="margin-top: 10px;">Sign in with Google</button>
+      </form>
+      <p id="authMessage" class="muted" style="margin-top: 10px;"></p>
+      <p style="margin-top: 14px;" class="muted">No account? <a style="color:#1d4ed8;font-weight:700;" href="register.html">Create one</a></p>
+      <p style="margin-top: 10px;"><a style="color:#16a34a;font-weight:700;" href="home.html">Back to Home</a></p>
+    </div>
+  </div>
+  <script type="module" src="firebase-config.js"></script><script type="module" src="auth.js"></script><script src="app.js"></script>
+</body>
+</html>
+

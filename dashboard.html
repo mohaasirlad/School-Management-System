@@ -1,0 +1,38 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Garsen School Management System | Dashboard</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="layout"><aside class="sidebar"><div class="brand"><div class="brand-badge">GS</div><div><h2>Garsen School</h2><p>Management System</p></div></div>
+    <nav class="menu">
+      <a class="active" data-roles="admin,teacher,accountant,parent" href="dashboard.html">Dashboard</a>
+      <a data-roles="admin,teacher" href="students.html">Students</a>
+      <a data-roles="admin" href="teachers.html">Teachers</a>
+      <a data-roles="admin,teacher" href="classes.html">Classes</a>
+      <a data-roles="admin,teacher,parent" href="attendance.html">Attendance</a>
+      <a data-roles="admin,teacher,parent" href="result.html">Results</a>
+      <a data-roles="admin,accountant,parent" href="payment.html">Payments</a>
+      <a data-roles="admin,teacher" href="parents.html">Parents</a>
+      <a data-roles="admin,teacher,parent" href="timetable.html">Timetable</a>
+      <a data-roles="admin,teacher,accountant,parent" href="notices.html">Notices</a>
+      <a data-roles="admin,teacher,parent" href="reportcard.html">Report Cards</a>
+      <a data-roles="all" href="index.html">Logout</a>
+    </nav></aside>
+
+    <main class="main"><div class="topbar">
+      <input class="search" type="search" placeholder="Role: " disabled>
+      <div class="controls"><span class="mini">Current Role: <strong data-current-role></strong></span><button class="btn outline small" id="exportBackup" type="button">Export Backup</button><button class="btn outline small" id="importBackup" type="button">Import Backup</button><input id="importBackupFile" type="file" accept="application/json" style="display:none"><button class="btn danger small" id="clearAllData" type="button">Clear All Data</button></div>
+      <div style="display:flex;align-items:center;gap:10px;"><div><strong>Portal User</strong><p class="muted" data-today></p></div><img class="avatar" src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=200&q=80" alt="Admin"></div>
+    </div>
+
+    <section class="hero"><div class="hero-grid"><div><h1>Welcome to Garsen School Management System</h1><p>Now includes Parent Portal, Timetable, Notice Board, Report Cards, Invoice/Receipt, Role Menu, Search/Filters, and Backup/Restore.</p></div><img src="https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=1200&q=80" alt="School campus"></div></section>
+
+    <section class="cards"><article class="card"><h4>Total Students</h4><div class="value" id="dashStudents">0</div></article><article class="card"><h4>Total Teachers</h4><div class="value" id="dashTeachers">0</div></article><article class="card"><h4>Attendance Records</h4><div class="value" id="dashAttendance">0</div></article><article class="card"><h4>Fees Collected</h4><div class="value" id="dashFees">$0.00</div></article></section>
+
+    <section class="grid-2"><article class="panel"><div class="panel-head"><h3>Recent Attendance Activity</h3></div><div class="panel-body"><table><thead><tr><th>Student</th><th>Class</th><th>Status</th><th>Date</th></tr></thead><tbody id="dashActivitiesBody"></tbody></table></div></article><article class="panel"><div class="panel-head"><h3>Payment Summary</h3></div><div class="panel-body list" id="dashFeeSummary"></div></article></section>
+    </main></div>
+  <script type="module" src="firebase-config.js"></script><script src="app.js"></script>
+</body></html>
+
